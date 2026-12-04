@@ -1,7 +1,6 @@
 import type React from "react";
 import MapEmbed from "@/components/paper/MapEmbed";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
-import fachadaImg from "@/assets/v2/fachada.webp";
 import terrazaImg from "@/assets/v2/terraza-gente.webp";
 import { HandHeart, KeepLast, Scribble, tornClip } from "@/components/paper/Paper";
 import OpenNow from "@/components/OpenNow";
@@ -11,7 +10,6 @@ import { HOURS, formatDays, formatTime } from "@/lib/hours";
 /** Textos de la sección. Las horas están en src/lib/hours.ts (un solo sitio para cambiarlas). */
 const T = {
   es: {
-    alt: "Fachada amarilla de Re-Start Coffee con los rótulos de Brunch y Bakery",
     terraceAlt: "Clientes en la terraza de Re-Start, entre hortensias y sombrillas, en la calle peatonal",
     title: "Te esperamos",
     hours: "Horario de invierno",
@@ -21,7 +19,6 @@ const T = {
     map: "Mapa de Re-Start Coffee en Vilanova i la Geltrú",
   },
   ca: {
-    alt: "Façana groga de Re-Start Coffee amb els rètols de Brunch i Bakery",
     terraceAlt: "Clients a la terrassa de Re-Start, entre hortènsies i para-sols, al carrer de vianants",
     title: "T'esperem",
     hours: "Horari d'hivern",
@@ -31,7 +28,6 @@ const T = {
     map: "Mapa de Re-Start Coffee a Vilanova i la Geltrú",
   },
   en: {
-    alt: "Yellow façade of Re-Start Coffee with the Brunch and Bakery signs",
     terraceAlt: "Customers on the Re-Start terrace, among hydrangeas and parasols, on the pedestrian street",
     title: "See you soon",
     hours: "Winter opening hours",
@@ -41,7 +37,6 @@ const T = {
     map: "Map of Re-Start Coffee in Vilanova i la Geltrú",
   },
   fr: {
-    alt: "Façade jaune de Re-Start Coffee avec les enseignes Brunch et Bakery",
     terraceAlt: "Clients sur la terrasse de Re-Start, entre hortensias et parasols, dans la rue piétonne",
     title: "À très vite",
     hours: "Horaires d'hiver",
@@ -71,16 +66,11 @@ const VisitSection = () => {
   return (
   <section id="visita" className="scroll-mt-20 bg-paper pb-24 pt-24 md:pt-28">
     <div className="mx-auto grid max-w-7xl gap-14 px-5 md:grid-cols-2 md:gap-16 md:px-10">
-      {/* Terraza como foto principal y la fachada encima, pequeña, para reconocer el local */}
-      <div data-reveal="" className="relative pb-10 pl-6 md:pb-14 md:pl-10">
+      {/* Una sola foto: la terraza */}
+      <div data-reveal="">
         <div className="rotate-[1.5deg] drop-shadow-[0_10px_18px_rgba(40,30,20,0.2)]">
           <div className="aspect-[4/5] overflow-hidden" style={tornClip(113, undefined, 1.8, 2.5)}>
             <img src={terrazaImg} alt={t.terraceAlt} loading="lazy" className="h-full w-full object-cover" />
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 w-[42%] -rotate-3 drop-shadow-[0_10px_16px_rgba(40,30,20,0.3)]">
-          <div className="aspect-[4/5] overflow-hidden" style={tornClip(131, undefined, 2, 3)}>
-            <img src={fachadaImg} alt={t.alt} loading="lazy" className="h-full w-full object-cover" />
           </div>
         </div>
       </div>
