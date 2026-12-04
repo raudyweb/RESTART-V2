@@ -1,7 +1,8 @@
 import type React from "react";
 import { Clock, Phone, Users } from "lucide-react";
-import latteImg from "@/assets/v2/nosotros/latte-art.webp";
-import { nueva } from "@/assets/v2/nuevas";
+import latteImg from "@/assets/v2/taller-latte.webp";
+import marzoccoImg from "@/assets/v2/taller-marzocco.webp";
+import marzoccoLogoImg from "@/assets/v2/taller-marzocco-logo.webp";
 import { Brush, HandHeart, KeepLast, Sparks, tornClip } from "@/components/paper/Paper";
 import {
   CupDoodle,
@@ -12,11 +13,20 @@ import {
 } from "@/components/paper/Sketches";
 import { usePick } from "@/i18n";
 
-const tallerImg = nueva("taller-barista", latteImg);
+// Collage: el barista en grande y la La Marzocco en dos fotos pequeñas (alts en el mismo orden)
+const PHOTOS = [
+  { src: latteImg, seed: 811, tilt: "-rotate-1", pos: "object-[60%_50%]", cls: "row-span-2" },
+  { src: marzoccoImg, seed: 823, tilt: "rotate-2", pos: "object-[50%_45%]", cls: "aspect-square" },
+  { src: marzoccoLogoImg, seed: 829, tilt: "-rotate-2", pos: "object-[55%_50%]", cls: "aspect-square" },
+];
 
 const T = {
   es: {
-    alt: "Barista de Re-Start vertiendo leche y dibujando una hoja de latte art",
+    alts: [
+      "Barista de Re-Start vertiendo leche en una taza para hacer latte art",
+      "Cafetera La Marzocco de dos grupos con tazas apiladas encima, en la barra de Re-Start",
+      "Detalle del logotipo rojo de La Marzocco en la cafetera",
+    ],
     title: "Taller barista",
     text: "Disfruta del mejor taller barista para que puedas iniciarte en este fabuloso mundo y sorprender a tus invitados con técnicas aprendidas durante el taller.",
     duration: ["Duración", "1 h 30 min"],
@@ -31,7 +41,11 @@ const T = {
     cta: "Reserva tu taller",
   },
   ca: {
-    alt: "Barista de Re-Start abocant llet i dibuixant una fulla de latte art",
+    alts: [
+      "Barista de Re-Start abocant llet en una tassa per fer latte art",
+      "Cafetera La Marzocco de dos grups amb tasses apilades a sobre, a la barra de Re-Start",
+      "Detall del logotip vermell de La Marzocco a la cafetera",
+    ],
     title: "Taller barista",
     text: "Gaudeix del millor taller barista per iniciar-te en aquest món fascinant i sorprendre els teus convidats amb les tècniques que hauràs après.",
     duration: ["Durada", "1 h 30 min"],
@@ -46,7 +60,11 @@ const T = {
     cta: "Reserva el teu taller",
   },
   en: {
-    alt: "Re-Start barista pouring milk to draw a latte art leaf",
+    alts: [
+      "Re-Start barista pouring milk into a cup to make latte art",
+      "Two-group La Marzocco espresso machine with cups stacked on top, at the Re-Start counter",
+      "Close-up of the red La Marzocco logo on the espresso machine",
+    ],
     title: "Barista workshop",
     text: "Enjoy the best barista workshop to get started in this fascinating world and impress your guests with the techniques you'll learn.",
     duration: ["Duration", "1 h 30 min"],
@@ -61,7 +79,11 @@ const T = {
     cta: "Book your workshop",
   },
   fr: {
-    alt: "Barista de Re-Start versant du lait pour dessiner une feuille en latte art",
+    alts: [
+      "Barista de Re-Start versant du lait dans une tasse pour faire du latte art",
+      "Machine à espresso La Marzocco deux groupes avec des tasses empilées, au comptoir de Re-Start",
+      "Gros plan sur le logo rouge La Marzocco de la machine",
+    ],
     title: "Atelier barista",
     text: "Profitez du meilleur atelier barista pour vous initier à cet univers fascinant et épater vos invités avec les techniques apprises pendant l'atelier.",
     duration: ["Durée", "1 h 30"],
@@ -84,10 +106,20 @@ const WorkshopSection = () => {
   return (
     <section id="taller" aria-labelledby="taller-titulo" className="scroll-mt-20 bg-paper py-14 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-2 md:gap-16 md:px-10">
-        <div data-reveal="" className="-rotate-1 drop-shadow-[0_10px_18px_rgba(40,30,20,0.2)]">
-          <div className="aspect-[7/4] overflow-hidden md:aspect-[4/3.4]" style={tornClip(811, undefined, 1.8, 2)}>
-            <img src={tallerImg} alt={t.alt} loading="lazy" className="h-full w-full object-cover object-[50%_45%]" />
-          </div>
+        <div data-reveal="" className="grid grid-cols-[3fr_2fr] gap-3 sm:gap-4">
+          {PHOTOS.map((p, i) => (
+            <div key={p.seed} className={`${p.cls} ${p.tilt} drop-shadow-[0_10px_18px_rgba(40,30,20,0.2)]`}>
+              <div className="h-full overflow-hidden" style={tornClip(p.seed, undefined, 1.8, 2)}>
+                <img
+                  src={p.src}
+                  alt={t.alts[i]}
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-full w-full object-cover ${p.pos}`}
+                />
+              </div>
+            </div>
+          ))}
         </div>
 
         <div
