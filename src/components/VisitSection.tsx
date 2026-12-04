@@ -2,7 +2,7 @@ import type React from "react";
 import MapEmbed from "@/components/paper/MapEmbed";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import fachadaImg from "@/assets/v2/fachada.webp";
-import terrazaImg from "@/assets/v2/terraza-mesa.webp";
+import terrazaImg from "@/assets/v2/terraza-gente.webp";
 import { HandHeart, KeepLast, Scribble, tornClip } from "@/components/paper/Paper";
 import OpenNow from "@/components/OpenNow";
 import { useCommon, useLang, usePick } from "@/i18n";
@@ -12,7 +12,7 @@ import { HOURS, formatDays, formatTime } from "@/lib/hours";
 const T = {
   es: {
     alt: "Fachada amarilla de Re-Start Coffee con los rótulos de Brunch y Bakery",
-    terraceAlt: "Mesa de la terraza de Re-Start con un plato de brunch, en la calle peatonal con Macu Bakery al fondo",
+    terraceAlt: "Clientes en la terraza de Re-Start, entre hortensias y sombrillas, en la calle peatonal",
     title: "Te esperamos",
     hours: "Horario de invierno",
     closedDays: "Domingo y festivos",
@@ -22,7 +22,7 @@ const T = {
   },
   ca: {
     alt: "Façana groga de Re-Start Coffee amb els rètols de Brunch i Bakery",
-    terraceAlt: "Taula de la terrassa de Re-Start amb un plat de brunch, al carrer de vianants amb Macu Bakery al fons",
+    terraceAlt: "Clients a la terrassa de Re-Start, entre hortènsies i para-sols, al carrer de vianants",
     title: "T'esperem",
     hours: "Horari d'hivern",
     closedDays: "Diumenge i festius",
@@ -32,7 +32,7 @@ const T = {
   },
   en: {
     alt: "Yellow façade of Re-Start Coffee with the Brunch and Bakery signs",
-    terraceAlt: "Table on the Re-Start terrace with a brunch plate, on the pedestrian street with Macu Bakery behind",
+    terraceAlt: "Customers on the Re-Start terrace, among hydrangeas and parasols, on the pedestrian street",
     title: "See you soon",
     hours: "Winter opening hours",
     closedDays: "Sundays and holidays",
@@ -42,7 +42,7 @@ const T = {
   },
   fr: {
     alt: "Façade jaune de Re-Start Coffee avec les enseignes Brunch et Bakery",
-    terraceAlt: "Table de la terrasse de Re-Start avec une assiette de brunch, dans la rue piétonne avec Macu Bakery au fond",
+    terraceAlt: "Clients sur la terrasse de Re-Start, entre hortensias et parasols, dans la rue piétonne",
     title: "À très vite",
     hours: "Horaires d'hiver",
     closedDays: "Dimanches et jours fériés",

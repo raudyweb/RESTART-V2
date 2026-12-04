@@ -1,17 +1,20 @@
 import salaImg from "@/assets/v2/sala-arcos.webp";
-import barraImg from "@/assets/v2/barra-iluminada.webp";
+import salaNeonImg from "@/assets/v2/sala-neon.webp";
 import terrazaCalleImg from "@/assets/v2/terraza-calle.webp";
 import terrazaImg from "@/assets/v2/terraza-tostada.webp";
+import terrazaCampanaImg from "@/assets/v2/terraza-campana.webp";
 import { nueva } from "@/assets/v2/nuevas";
 import { Scribble, tornClip } from "@/components/paper/Paper";
 import { CarouselNav, useSnapCarousel } from "@/components/paper/Carousel";
 import { usePick } from "@/i18n";
 
 const PHOTOS = [
+  // Dentro: sala, rincón del neón y vitrina · Fuera: la calle, la tostada servida y la tostada en la mesa
   { src: salaImg, tilt: "-rotate-2", seed: 71 },
-  { src: nueva("vitrina", null), tilt: "rotate-1", seed: 89 },
-  { src: nueva("marzocco", barraImg), tilt: "-rotate-1", seed: 91 },
+  { src: salaNeonImg, tilt: "rotate-1", seed: 83 },
+  { src: nueva("vitrina", null), tilt: "-rotate-1", seed: 89 },
   { src: terrazaCalleImg, tilt: "-rotate-1", seed: 101 },
+  { src: terrazaCampanaImg, tilt: "rotate-1", seed: 107 },
   { src: terrazaImg, tilt: "rotate-2", seed: 97 },
 ];
 
@@ -22,9 +25,10 @@ const T = {
     text: "Arcos, farolillos, madera y mucha luz. Un sitio para quedarse un rato más.",
     alts: [
       "Sala con arcos, farolillos y mesas de madera",
+      "Rincón con el neón Good Vibes Only sobre una pared verde, farolillos y mesas de madera",
       "Vitrina con cookies, brownie y bocadillos en la barra de madera",
-      "Cafetera La Marzocco con tazas apiladas",
       "Terraza de Re-Start en la calle peatonal, con mesas de madera, sombrillas y plantas",
+      "Camarero levantando la campana de una tostada de salmón y aguacate en la terraza",
       "Tostada de salmón con ensalada en una mesa de la terraza",
     ],
   },
@@ -34,9 +38,10 @@ const T = {
     text: "Arcs, fanalets, fusta i molta llum. Un lloc per quedar-s'hi una estona més.",
     alts: [
       "Sala amb arcs, fanalets i taules de fusta",
+      "Racó amb el neó Good Vibes Only sobre una paret verda, fanalets i taules de fusta",
       "Vitrina amb cookies, brownie i entrepans a la barra de fusta",
-      "Cafetera La Marzocco amb tasses apilades",
       "Terrassa de Re-Start al carrer de vianants, amb taules de fusta, para-sols i plantes",
+      "Cambrer aixecant la campana d'una torrada de salmó i alvocat a la terrassa",
       "Torrada de salmó amb amanida en una taula de la terrassa",
     ],
   },
@@ -46,9 +51,10 @@ const T = {
     text: "Arches, lanterns, wood and lots of light. A place to stay a little longer.",
     alts: [
       "Dining room with arches, lanterns and wooden tables",
+      "Corner with the Good Vibes Only neon on a green wall, lanterns and wooden tables",
       "Display case with cookies, brownie and sandwiches on the wooden counter",
-      "La Marzocco espresso machine with stacked cups",
       "Re-Start terrace on the pedestrian street, with wooden tables, parasols and plants",
+      "Waiter lifting the cloche off a salmon and avocado toast on the terrace",
       "Smoked salmon toast with salad at a table on the terrace",
     ],
   },
@@ -58,9 +64,10 @@ const T = {
     text: "Des arches, des lanternes, du bois et beaucoup de lumière. Un endroit où l'on a envie de rester un peu plus.",
     alts: [
       "Salle avec arches, lanternes et tables en bois",
+      "Coin avec le néon Good Vibes Only sur un mur végétal, lanternes et tables en bois",
       "Vitrine avec cookies, brownie et sandwichs sur le comptoir en bois",
-      "Machine à espresso La Marzocco avec des tasses empilées",
       "Terrasse de Re-Start dans la rue piétonne, avec tables en bois, parasols et plantes",
+      "Serveur soulevant la cloche d'une tartine saumon-avocat en terrasse",
       "Tartine au saumon fumé et salade sur une table de la terrasse",
     ],
   },
