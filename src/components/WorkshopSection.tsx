@@ -1,6 +1,7 @@
 import type React from "react";
 import { Clock, Phone, Users } from "lucide-react";
 import latteImg from "@/assets/v2/taller-latte.webp";
+import latteArtImg from "@/assets/v2/taller-barista.webp";
 import marzoccoImg from "@/assets/v2/taller-marzocco.webp";
 import marzoccoLogoImg from "@/assets/v2/taller-marzocco-logo.webp";
 import { Brush, HandHeart, KeepLast, Sparks, tornClip } from "@/components/paper/Paper";
@@ -13,17 +14,20 @@ import {
 } from "@/components/paper/Sketches";
 import { usePick } from "@/i18n";
 
-// Collage: el barista en grande y la La Marzocco en dos fotos pequeñas (alts en el mismo orden)
+// Collage: el barista en grande a la izquierda y tres fotos apaisadas apiladas a la derecha
+// (latte art de antes, la La Marzocco y su logo). Los alts van en el mismo orden.
 const PHOTOS = [
-  { src: latteImg, seed: 811, tilt: "-rotate-1", pos: "object-[60%_50%]", cls: "row-span-2" },
-  { src: marzoccoImg, seed: 823, tilt: "rotate-2", pos: "object-[50%_45%]", cls: "aspect-square" },
-  { src: marzoccoLogoImg, seed: 829, tilt: "-rotate-2", pos: "object-[55%_50%]", cls: "aspect-square" },
+  { src: latteImg, seed: 811, tilt: "-rotate-1", pos: "object-[60%_50%]", cls: "row-span-3" },
+  { src: latteArtImg, seed: 817, tilt: "rotate-2", pos: "object-[50%_60%]", cls: "" },
+  { src: marzoccoImg, seed: 823, tilt: "-rotate-1", pos: "object-[50%_48%]", cls: "" },
+  { src: marzoccoLogoImg, seed: 829, tilt: "rotate-1", pos: "object-[55%_50%]", cls: "" },
 ];
 
 const T = {
   es: {
     alts: [
       "Barista de Re-Start vertiendo leche en una taza para hacer latte art",
+      "Barista de Re-Start vertiendo leche y dibujando una hoja de latte art",
       "Cafetera La Marzocco de dos grupos con tazas apiladas encima, en la barra de Re-Start",
       "Detalle del logotipo rojo de La Marzocco en la cafetera",
     ],
@@ -43,6 +47,7 @@ const T = {
   ca: {
     alts: [
       "Barista de Re-Start abocant llet en una tassa per fer latte art",
+      "Barista de Re-Start abocant llet i dibuixant una fulla de latte art",
       "Cafetera La Marzocco de dos grups amb tasses apilades a sobre, a la barra de Re-Start",
       "Detall del logotip vermell de La Marzocco a la cafetera",
     ],
@@ -62,6 +67,7 @@ const T = {
   en: {
     alts: [
       "Re-Start barista pouring milk into a cup to make latte art",
+      "Re-Start barista pouring milk to draw a latte art leaf",
       "Two-group La Marzocco espresso machine with cups stacked on top, at the Re-Start counter",
       "Close-up of the red La Marzocco logo on the espresso machine",
     ],
@@ -81,6 +87,7 @@ const T = {
   fr: {
     alts: [
       "Barista de Re-Start versant du lait dans une tasse pour faire du latte art",
+      "Barista de Re-Start versant du lait pour dessiner une feuille en latte art",
       "Machine à espresso La Marzocco deux groupes avec des tasses empilées, au comptoir de Re-Start",
       "Gros plan sur le logo rouge La Marzocco de la machine",
     ],
@@ -106,9 +113,9 @@ const WorkshopSection = () => {
   return (
     <section id="taller" aria-labelledby="taller-titulo" className="scroll-mt-20 bg-paper py-14 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-2 md:gap-16 md:px-10">
-        <div data-reveal="" className="grid grid-cols-[3fr_2fr] gap-3 sm:gap-4">
+        <div data-reveal="" className="grid aspect-[5/4] grid-cols-[3fr_2fr] grid-rows-3 gap-3 sm:gap-4">
           {PHOTOS.map((p, i) => (
-            <div key={p.seed} className={`${p.cls} ${p.tilt} drop-shadow-[0_10px_18px_rgba(40,30,20,0.2)]`}>
+            <div key={p.seed} className={`min-h-0 ${p.cls} ${p.tilt} drop-shadow-[0_10px_18px_rgba(40,30,20,0.2)]`}>
               <div className="h-full overflow-hidden" style={tornClip(p.seed, undefined, 1.8, 2)}>
                 <img
                   src={p.src}
